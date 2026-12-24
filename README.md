@@ -30,13 +30,25 @@ HTML, CSS, JavaScript, Firebase Authentication and Cloud Firestore.
 
 ## Run it
 
-Visit the live site above, or download the repository and open `index.html` in a browser. `arrays_and_objects.html` prints its results to the browser console (F12). Lab 18 needs an account, as explained below.
+Visit the live site above, or download the repository and open `index.html` in a browser. `arrays_and_objects.html` prints its results to the browser console (F12). Lab 18 has demo accounts, listed below.
 
 ## How the Lab 18 login works
 
 Open [the login page](https://dustinzcrawford.github.io/Lab1-Labs-and-projects-website/signin.html) and sign in with an email and password. There is no sign-up page, so accounts are created in the Firebase console.
 
-After you sign in, the page looks up your role in Firestore and sends you to one of two pages:
+### Demo accounts
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Faculty | `faculty@jmu.edu` | `Faculty123` |
+| Student | `student@dukes.jmu.edu` | `Student123` |
+| Student | `steve@dukes.jmu.edu` | `Steve123` |
+
+These are made-up accounts that only work in this lab. They are not real JMU logins or email addresses. Please don't enter real student information.
+
+### What happens after you sign in
+
+The page looks up your role in Firestore and sends you to one of two pages:
 
 | Role | Page | What you can do |
 | --- | --- | --- |
