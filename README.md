@@ -2,6 +2,8 @@
 
 Labs from IT 301 at James Madison University, collected behind one index page. They run from basic CSS through JavaScript events, API calls and a Firebase login.
 
+**Live site:** [dustinzcrawford.github.io/Lab1-Labs-and-projects-website](https://dustinzcrawford.github.io/Lab1-Labs-and-projects-website/)
+
 ## Labs
 
 | Lab | File | Topic |
@@ -28,7 +30,7 @@ HTML, CSS, JavaScript, Firebase Authentication and Cloud Firestore.
 
 ## Run it
 
-Open `index.html` in a browser and follow the links. `arrays_and_objects.html` prints its results to the browser console (F12). Lab 18 needs an account in the connected Firebase project.
+Visit the live site above, or download the repository and open `index.html` in a browser. `arrays_and_objects.html` prints its results to the browser console (F12). Lab 18 needs an account in the connected Firebase project.
 
 ## Credits
 
