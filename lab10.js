@@ -13,5 +13,5 @@ do{
 
 let tip = bill * 0.1;
 console.log("For a bill of $" + bill + ", the tip should be $" + tip);
-dosument.write("For a bill of $" + bill + ", the tip should be $" + tip);
+document.write("For a bill of $" + bill + ", the tip should be $" + tip);
 
