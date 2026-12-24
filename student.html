@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student</title>
+</head>
+
+<body>
+    <h1>Welcome</h1>
+    <p id="gradeText">Loading...</p>
+
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.12.5/firebase-auth-compat.js"></script>
+
+
+    <script>
+
+        // Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBn70KrJASBra_LWJO_QtpA7s6JUKPk77o",
+            authDomain: "studentdatabase-a5dbc.firebaseapp.com",
+            projectId: "studentdatabase-a5dbc",
+            storageBucket: "studentdatabase-a5dbc.firebasestorage.app",
+            messagingSenderId: "488362220135",
+            appId: "1:488362220135:web:91a3261f004d7ea11b52c2"
+        };
+
+        // Connect to Firebase
+        firebase.initializeApp(firebaseConfig);
+
+        // Connect to Firestore
+        const db = firebase.firestore();
+        const auth = firebase.auth();
+        const gradeText = document.getElementById('gradeText');
+
+        auth.onAuthStateChanged(async function (user) {
+            if (user === null) {
+                window.location.href = "login.html";
+                return;
+            }
+            const snapshot = await db.collection("students")
+                .doc(user.uid).get();
+            gradeText.textContent = "Grade: " + snapshot.data().grade;
+        });
+    </script>
+</body>
+
+</html>
