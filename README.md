@@ -7,7 +7,7 @@ Labs from IT 301 at James Madison University, collected behind one index page. T
 | Lab | File | Topic |
 | --- | --- | --- |
 | 3 | `styling with CSS.html`, `style.css` | CSS selectors and basic styling |
-| 4 | `Lab4-style.css` | Styling the index page |
+| 4 | `lab4.html`, `Lab4-style.css` | The original index page and its stylesheet |
 | 5 | `lab5.html` | Letters drawn with positioned and rotated CSS boxes |
 | 6 | `lab6.html` | Centering images with flexbox |
 | 7 | `lab7.html` | Masonry-style image gallery with a sidebar |

@@ -1,95 +1,295 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-    <link rel="stylesheet" href="Lab4-style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IT 301 Labs and Projects | Dustin Crawford</title>
+  <meta name="description" content="Dustin Crawford's labs and projects from IT 301 at James Madison University.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #12283d;
+      --ridge: #2b5c86;
+      --haze: #a9c6da;
+      --sky: #e4eef4;
+      --sun: #f3a712;
+      --soft: #47596a;
+    }
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DynaPuff:wght@400..700&display=swap" rel="stylesheet">
+    * { box-sizing: border-box; margin: 0; }
+
+    body {
+      font-family: "Familjen Grotesk", "Trebuchet MS", sans-serif;
+      font-size: 1.0625rem;
+      line-height: 1.5;
+      color: var(--ink);
+      background: white;
+    }
+
+    a { color: var(--ridge); text-underline-offset: 3px; }
+    a:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header: Blue Ridge on the left, Pacific on the right */
+    header { background: var(--sky); }
+    header .wrap { padding-top: 56px; }
+    h1 {
+      font-size: clamp(2.6rem, 8vw, 5.25rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      max-width: 11ch;
+    }
+    header p { margin-top: 18px; font-size: 1.2rem; max-width: 40ch; }
+    .scene { display: block; width: 100%; height: clamp(170px, 24vw, 320px); }
+
+    /* Lab lists */
+    section {
+      display: grid;
+      grid-template-columns: 250px 1fr;
+      gap: 24px 56px;
+      padding: 64px 0;
+      border-bottom: 1px solid var(--haze);
+    }
+    h2 { font-size: 1.75rem; line-height: 1.15; letter-spacing: -0.02em; }
+    .side p { margin-top: 8px; color: var(--soft); }
+
+    .labs { list-style: none; padding: 0; }
+    .labs li {
+      position: relative;
+      display: flex;
+      gap: 20px;
+      align-items: center;
+      padding: 12px;
+    }
+    .labs li:first-child { margin-top: -12px; }
+    .labs li:hover { background: var(--sky); }
+    .thumb { flex: 0 0 96px; width: 96px; height: 64px; }
+    h3 { font-size: 1.2rem; line-height: 1.3; }
+    .main { color: var(--ink); text-decoration: none; }
+    .main::after { content: ""; position: absolute; inset: 0; }
+    .labs li:hover .main { text-decoration: underline; }
+    .num { font-weight: 400; color: var(--soft); margin-right: 6px; }
+    .labs p { color: var(--soft); }
+    .also { position: relative; z-index: 1; }
+
+    /* Lab 11's button changes its mind, so its picture does too */
+    .mad, li:hover .calm { opacity: 0; }
+    li:hover .mad { opacity: 1; }
+
+    .prose { padding-left: 12px; }
+    .prose p { max-width: 62ch; }
+    .prose p + p { margin-top: 16px; }
+    .prose h3 + p { color: var(--soft); }
+    .prose div + div { margin-top: 24px; }
+
+    footer .wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px 24px;
+      padding-top: 32px;
+      padding-bottom: 48px;
+    }
+    main section:last-child { border-bottom: 0; }
+    footer { background: var(--sky); }
+
+    @media (max-width: 760px) {
+      header .wrap { padding-top: 40px; }
+      section { grid-template-columns: 1fr; padding: 44px 0; }
+      .labs li { padding: 12px 0; gap: 16px; align-items: flex-start; }
+      .labs li:first-child { margin-top: 0; }
+      .prose { padding-left: 0; }
+      .thumb { flex-basis: 78px; width: 78px; height: 52px; }
+    }
+  </style>
 </head>
-<header>
-    <h1>IT 301 Labs and Projects</h1>
-    <ul>
-        <li id="Lab1">Lab 1</li>
-        <li id="Lab2">Lab 2</li>
-        <li id"Lab3">
-            <a href="styling%20with%20CSS.html">Lab3 HTML</a>
-            <a href="style.css">Lab3 CSS</a>
-        </li>
-        <li id="Lab4">
-            <a href="Lab4-style.css">Lab4</a>
-        </li>
-        <li id="Lab5">
-            <a href="lab5.html">Lab5</a>
-        </li>
-        <li id="Lab6">
-            <a href="lab6.html">Lab6</a>
-        </li>
-        <li id="Lab7">
-            <a href="lab7.html">Lab7</a>
-        </li>
-        <li id="Lab8">
-            <a href="position.html">Lab8</a>
-        </li>
-        <li id="Lab9">
-            <a href="lab9.html">Lab9</a>
-        </li>
-        <li id="Lab10">
-            <a href="lab10.js">Lab10</a>
-        </li>
-        <li id="Lab11">
-            <a href="Lab11.html">Lab11</a>
-        </li>
-        <li id="Lab12">
-            <a href="Lab12.html">Lab12</a>
-        </li>
-        <li id="Lab14">
-            <a href="lab14.html">Lab14</a>
-        </li>
-        <li id="Lab16">
-            <a href="form.html">Lab16</a>
-        </li>
-        <li id="Lab18">
-            <a href="signin.html">Lab18</a>
-        </li>
-    </ul>
-
-    <h2>HW6: DOM, Arrays and Objects</h2>
-    <ul>
-        <li>
-            <a href="MyFirstjsGame.html">MyFirstjsGame.html</a>
-        </li>
-        <li>
-            <a href="arrays_and_objects.html">arrays_and_objects.html</a>
-        </li>
-    </ul>
-</header>
-<main>
-
-
-<section>
-    <h2>About Me</h2>
-    <p>
-        A little bit about me. I am a student at James Madison University studying Information Technology. I have always really liked computers, and this way I am able to make it my career. 
-        The reason I picked JMU was because I really like being in the mountains and away from the big cities. I actually live near DC, so this is a nice change of pace. I also really like the campus and the people here. I have made a lot of friends and I am really enjoying my time here.
-    </p>
-    <p>
-        I am originally from Southern California. I was born there, most of my family is there, and I hope to go back. I moved to Virginia because my dad used to be in the Marine Corps, so they had us move here. I have lived in Virginia a while, and I have made many friends, but I am excited to gradute and hopefully get a job in California.
-    </p>
-    <img src="https://static01.nyt.com/images/2019/08/15/travel/15hours-santa-barbara1/merlin_158872881_d145ead7-684b-43e8-8a68-21dfa63dbeb5-videoSixteenByNineJumbo1600.jpg" alt="Santa Barbara">
-
-    <br>
-</section>
-<footer>
-    <p>
-        Dustin Crawford
-    </p>
-</footer>
-</main>
 <body>
+  <header>
+    <div class="wrap">
+      <h1>IT 301 Labs and Projects</h1>
+      <p>Everything I built in web technologies at James Madison University, from first stylesheet to a working login.</p>
+    </div>
+    <svg class="scene" viewBox="0 0 1440 320" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <circle cx="960" cy="196" r="62" fill="#f3a712"/>
+      <rect x="0" y="200" width="1440" height="120" fill="#7fa9c4"/>
+      <path d="M0 96C90 70 150 110 230 84S370 40 450 88S570 128 640 164S760 196 840 200V201H0z" fill="#a9c6da"/>
+      <path d="M0 150C80 116 150 160 240 130S390 110 460 152S590 186 660 208S800 262 900 320H0z" fill="#5f8fb1"/>
+      <path d="M0 214C110 174 190 222 290 200S450 210 530 240S690 288 780 320H0z" fill="#2b5c86"/>
+      <path d="M0 280C120 246 230 274 330 276S500 290 570 320H0z" fill="#12283d"/>
+      <g stroke="#e4eef4" stroke-width="4" stroke-linecap="round"><path d="M905 222h110M930 240h70M895 258h50M1130 236h90M1240 266h120M1040 284h80"/></g>
+    </svg>
+  </header>
 
+  <main class="wrap">
+    <section aria-labelledby="css">
+      <div class="side">
+        <h2 id="css">Layout and style</h2>
+        <p>Selectors, flexbox, positioning and responsive pages.</p>
+      </div>
+      <ul class="labs">
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="14" y="12" width="50" height="4" fill="#12283d" /><rect x="14" y="24" width="40" height="4" fill="#2b5c86" /><rect x="22" y="34" width="44" height="4" fill="#3f8f5f" /><rect x="30" y="44" width="46" height="4" fill="#f3a712" /></svg>
+          <div>
+            <h3><a class="main" href="styling%20with%20CSS.html"><span class="num">Lab 3</span> Styling with CSS</a></h3>
+            <p>Selecting elements by type, list position and parent. <a class="also" href="style.css">View the stylesheet</a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="14" y="12" width="68" height="18" fill="#f5f5dc" rx="4" stroke="#12283d" stroke-width="2"/><rect x="14" y="40" width="52" height="4" fill="#2b5c86" /><rect x="14" y="50" width="36" height="4" fill="#d64545" /></svg>
+          <div>
+            <h3><a class="main" href="lab4.html"><span class="num">Lab 4</span> Styled index page</a></h3>
+            <p>The first version of this page, with its own fonts and colors. <a class="also" href="Lab4-style.css">View the stylesheet</a></p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><g stroke="#12283d" stroke-width="5" fill="none"><path d="M14 17l8 14 8-14M22 30v17"/><path d="M58 19.500H42v25h16M42 32h13"/><path d="M66 19.500h20M76 19v28"/></g></svg>
+          <div>
+            <h3><a class="main" href="lab5.html"><span class="num">Lab 5</span> Letters from boxes</a></h3>
+            <p>Three letters built only from positioned and rotated divs.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="10" y="24" width="18" height="16" fill="#2b5c86" /><rect x="36" y="18" width="24" height="28" fill="#f3a712" /><rect x="68" y="24" width="18" height="16" fill="#2b5c86" /></svg>
+          <div>
+            <h3><a class="main" href="lab6.html"><span class="num">Lab 6</span> Flexbox centering</a></h3>
+            <p>Three images centered and evenly spaced.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="0" y="0" width="18" height="64" fill="#f3a712" /><rect x="22" y="4" width="20" height="16" fill="#2b5c86" /><rect x="45" y="4" width="47" height="16" fill="#a9c6da" /><rect x="22" y="23" width="40" height="16" fill="#a9c6da" /><rect x="65" y="23" width="27" height="16" fill="#2b5c86" /><rect x="22" y="42" width="14" height="18" fill="#2b5c86" /><rect x="39" y="42" width="30" height="18" fill="#a9c6da" /><rect x="72" y="42" width="20" height="18" fill="#2b5c86" /></svg>
+          <div>
+            <h3><a class="main" href="lab7.html"><span class="num">Lab 7</span> Masonry gallery</a></h3>
+            <p>A photo wall that fills each row, with a sidebar.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="0" y="0" width="96" height="11" fill="#2b5c86" /><rect x="0" y="24" width="8" height="22" fill="#2b5c86" /><rect x="88" y="26" width="8" height="18" fill="#3f8f5f" /><rect x="32" y="18" width="32" height="40" fill="#fff" rx="3"/><rect x="50" y="21" width="11" height="6" fill="#f3a712" rx="2"/><rect x="37" y="34" width="20" height="4" fill="#a9c6da" /><rect x="37" y="42" width="14" height="4" fill="#a9c6da" /></svg>
+          <div>
+            <h3><a class="main" href="position.html"><span class="num">Lab 8</span> Store page</a></h3>
+            <p>Sticky header, fixed side buttons and a product badge.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="8" y="12" width="48" height="36" fill="#fff" stroke="#2b5c86" stroke-width="2"/><rect x="8" y="12" width="48" height="9" fill="#2b5c86" /><rect x="14" y="27" width="34" height="4" fill="#a9c6da" /><rect x="14" y="35" width="24" height="4" fill="#a9c6da" /><rect x="64" y="20" width="20" height="34" fill="#fff" rx="3" stroke="#2b5c86" stroke-width="2"/><rect x="64" y="20" width="20" height="8" fill="#2b5c86" /><rect x="68" y="33" width="12" height="4" fill="#a9c6da" /><rect x="68" y="41" width="12" height="4" fill="#a9c6da" /></svg>
+          <div>
+            <h3><a class="main" href="lab9.html"><span class="num">Lab 9</span> Responsive page</a></h3>
+            <p>Resize the window to see the colors and menu change.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="js">
+      <div class="side">
+        <h2 id="js">JavaScript</h2>
+        <p>Events, forms, arrays and data from an API.</p>
+      </div>
+      <ul class="labs">
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><path d="M30 8h36v46l-6-5-6 5-6-5-6 5-6-5-6 5z" fill="#fff"/><rect x="36" y="16" width="24" height="4" fill="#a9c6da" /><rect x="36" y="24" width="18" height="4" fill="#a9c6da" /><rect x="36" y="34" width="24" height="4" fill="#f3a712" /></svg>
+          <div>
+            <h3><a class="main" href="lab10.js"><span class="num">Lab 10</span> Tip calculator</a></h3>
+            <p>Works out a 10% tip and checks the bill amount. Opens the code.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="14" y="16" width="20" height="20" fill="#fff" rx="4"/><rect x="56" y="16" width="20" height="20" fill="#fff" rx="4"/><circle cx="19" cy="21" r="2.300" fill="#12283d"/><circle cx="24" cy="26" r="2.300" fill="#12283d"/><circle cx="29" cy="31" r="2.300" fill="#12283d"/><circle cx="61" cy="21" r="2.300" fill="#12283d"/><circle cx="71" cy="21" r="2.300" fill="#12283d"/><circle cx="61" cy="31" r="2.300" fill="#12283d"/><circle cx="71" cy="31" r="2.300" fill="#12283d"/><path d="M45 21v10M40 26h10" stroke="#12283d" stroke-width="3"/><rect x="14" y="46" width="62" height="4" fill="#f3a712" /></svg>
+          <div>
+            <h3><a class="main" href="MyFirstjsGame.html"><span class="num">HW 6</span> Math Fun</a></h3>
+            <p>An addition game that keeps score.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="12" y="22" width="8" height="32" fill="#2b5c86" /><rect x="24" y="18" width="8" height="36" fill="#2b5c86" /><rect x="36" y="28" width="8" height="26" fill="#2b5c86" /><rect x="48" y="14" width="8" height="40" fill="#2b5c86" /><rect x="60" y="38" width="8" height="16" fill="#f3a712" /><rect x="72" y="16" width="8" height="38" fill="#2b5c86" /></svg>
+          <div>
+            <h3><a class="main" href="arrays_and_objects.html"><span class="num">HW 6</span> Arrays and objects</a></h3>
+            <p>Student grades, GPAs and averages. Results show in the console (F12).</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="16" y="20" width="64" height="24" fill="#2b5c86" rx="3"/><text class="calm" x="48" y="39" font-size="19" text-anchor="middle">😊</text><text class="mad" x="48" y="39" font-size="19" text-anchor="middle">😠</text></svg>
+          <div>
+            <h3><a class="main" href="Lab11.html"><span class="num">Lab 11</span> Mouse events</a></h3>
+            <p>A button with strong feelings about being clicked.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="27" y="10" width="19" height="19" fill="#fff" /><rect x="27" y="32" width="19" height="19" fill="#fff" /><rect x="49" y="10" width="19" height="19" fill="#fff" /><rect x="49" y="32" width="19" height="19" fill="#f3a712" /><g stroke="#12283d" stroke-width="2.500"><path d="M36.500 14.500v10M31.500 19.500h10M53.500 19.500h10M33 38l7 7M40 38l-7 7M53.500 41.500h10"/></g><circle cx="58.500" cy="37.500" r="1.600" fill="#12283d"/><circle cx="58.500" cy="45.500" r="1.600" fill="#12283d"/></svg>
+          <div>
+            <h3><a class="main" href="Lab12.html"><span class="num">Lab 12</span> Calculator</a></h3>
+            <p>Two numbers, four operations, no dividing by zero.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="28" y="6" width="40" height="52" fill="#fff" /><circle cx="48" cy="22" r="10" fill="#a9c6da"/><circle cx="48" cy="19.500" r="4" fill="#2b5c86"/><path d="M40.500 28.500a8 8 0 0 1 15 0 10 10 0 0 1-15 0z" fill="#2b5c86"/><rect x="36" y="38" width="24" height="4" fill="#12283d" /><rect x="39" y="47" width="18" height="4" fill="#a9c6da" /></svg>
+          <div>
+            <h3><a class="main" href="lab14.html"><span class="num">Lab 14</span> Random user</a></h3>
+            <p>Fetches a made-up profile from the randomuser.me API.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="login">
+      <div class="side">
+        <h2 id="login">Sign-up and login</h2>
+        <p>Checking input and working with Firebase.</p>
+      </div>
+      <ul class="labs">
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="14" y="10" width="68" height="13" fill="#fff" stroke="#2b5c86" stroke-width="2"/><circle cx="22" cy="16.500" r="2.200" fill="#12283d"/><circle cx="30" cy="16.500" r="2.200" fill="#12283d"/><circle cx="38" cy="16.500" r="2.200" fill="#12283d"/><circle cx="46" cy="16.500" r="2.200" fill="#12283d"/><rect x="24" y="31" width="40" height="4" fill="#3f8f5f" /><rect x="24" y="41" width="50" height="4" fill="#3f8f5f" /><rect x="24" y="51" width="34" height="4" fill="#d64545" /><circle cx="17" cy="33" r="2.500" fill="#3f8f5f"/><circle cx="17" cy="43" r="2.500" fill="#3f8f5f"/><circle cx="17" cy="53" r="2.500" fill="#d64545"/></svg>
+          <div>
+            <h3><a class="main" href="form.html"><span class="num">Lab 16</span> Sign-up form</a></h3>
+            <p>Password rules turn green as you meet them.</p>
+          </div>
+        </li>
+        <li>
+          <svg class="thumb" viewBox="0 0 96 64" aria-hidden="true"><rect width="96" height="64" fill="#e4eef4"/><rect x="32" y="28" width="32" height="26" fill="#2b5c86" rx="3"/><path d="M38 28v-7a10 10 0 0 1 20 0v7" fill="none" stroke="#2b5c86" stroke-width="5"/><circle cx="48" cy="39" r="3.500" fill="#f3a712"/><path d="M48 40v7" stroke="#f3a712" stroke-width="3"/></svg>
+          <div>
+            <h3><a class="main" href="signin.html"><span class="num">Lab 18</span> Firebase login</a></h3>
+            <p>Sends faculty and students to different pages. Needs an account.</p>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="projects">
+      <div class="side">
+        <h2 id="projects">Projects</h2>
+        <p>The two larger projects have their own repositories.</p>
+      </div>
+      <div class="prose">
+        <div>
+          <h3><a href="https://github.com/DustinZCrawford/Project1-Static-Web-Site">Madison Private Equity Collective website</a></h3>
+          <p>A five-page site for a JMU student club, in plain HTML and CSS.</p>
+        </div>
+        <div>
+          <h3><a href="https://github.com/DustinZCrawford/Project2">IT equipment tracker</a></h3>
+          <p>Admins manage devices and everyone else sees what is assigned to them. Built with JavaScript and Firebase.</p>
+        </div>
+      </div>
+    </section>
+
+    <section aria-labelledby="about">
+      <div class="side">
+        <h2 id="about">About me</h2>
+      </div>
+      <div class="prose">
+        <p>I am a student at James Madison University studying Information Technology. I have always really liked computers, and this way I am able to make it my career. The reason I picked JMU was because I really like being in the mountains and away from the big cities. I actually live near DC, so this is a nice change of pace. I also really like the campus and the people here. I have made a lot of friends and I am really enjoying my time here.</p>
+        <p>I am originally from Southern California. I was born there, most of my family is there, and I hope to go back. I moved to Virginia because my dad used to be in the Marine Corps, so they had us move here. I have lived in Virginia a while, and I have made many friends, but I am excited to graduate and hopefully get a job in California.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Dustin Crawford</p>
+      <p><a href="https://github.com/DustinZCrawford/Lab1-Labs-and-projects-website">View this code on GitHub</a></p>
+    </div>
+  </footer>
 </body>
 </html>
