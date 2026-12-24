@@ -30,7 +30,23 @@ HTML, CSS, JavaScript, Firebase Authentication and Cloud Firestore.
 
 ## Run it
 
-Visit the live site above, or download the repository and open `index.html` in a browser. `arrays_and_objects.html` prints its results to the browser console (F12). Lab 18 needs an account in the connected Firebase project.
+Visit the live site above, or download the repository and open `index.html` in a browser. `arrays_and_objects.html` prints its results to the browser console (F12). Lab 18 needs an account, as explained below.
+
+## How the Lab 18 login works
+
+Open [the login page](https://dustinzcrawford.github.io/Lab1-Labs-and-projects-website/signin.html) and sign in with an email and password. There is no sign-up page, so accounts are created in the Firebase console.
+
+After you sign in, the page looks up your role in Firestore and sends you to one of two pages:
+
+| Role | Page | What you can do |
+| --- | --- | --- |
+| Faculty | `faculty.html` | Enter a student's name and grade and save them with **Push Data**. Grades above 50 are saved as a pass. **Get Data** prints all saved records to the browser console (F12). |
+| Student | `student.html` | See your own grade. If you are not signed in, you are sent back to the login page. |
+
+The data is stored in two Firestore collections:
+
+- `users`: one document per account, named with the account's Firebase user ID, with a `role` field. `faculty` opens the faculty page, and any other value opens the student page.
+- `students`: student records with `name`, `grade` and `pass`. A student sees a grade only if a document here is named with their Firebase user ID.
 
 ## Credits
 
